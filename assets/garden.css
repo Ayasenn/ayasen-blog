@@ -1,0 +1,136 @@
+
+/* Public site layout */
+[hidden]{display:none!important}
+#timeline{max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding-right:12px;scrollbar-color:var(--secondary) var(--card);scrollbar-width:thin}
+.timeline-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;margin-top:15px}
+.date-rail{border-right:1px solid var(--line);padding-right:12px}
+#current-date{display:block;font-size:13px;color:var(--accent);white-space:nowrap}
+.month-links{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:8px}
+.month-links button{border:0;border-left:2px solid var(--line);border-radius:0;padding:2px 7px;color:var(--muted)}
+.month-links button.active{background:transparent;color:var(--accent);border-color:var(--accent)}
+#timeline .row{flex-wrap:wrap;gap:10px}
+#timeline .row:last-child{border-bottom:0}
+.scroll-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.map svg text{fill:var(--ink);cursor:pointer}
+.map svg [data-domain]:focus{outline:1px solid var(--accent)}
+#blog .article,.year-group .article{margin:7px 0}
+.reading{position:relative;max-width:100%;margin-top:24px}
+.prose{max-width:700px;line-height:1.85;font-size:17px}
+.prose h2,.prose h3{margin:30px 0 12px}
+.prose p{margin:14px 0}
+.reading-toc{position:absolute;right:0;top:80px;width:145px;font-size:13px}
+.reading-toc details{position:sticky;top:25px}
+.reading-toc summary{cursor:pointer;color:var(--secondary)}
+.reading-toc a{display:block;margin:7px 0;text-decoration:none;color:var(--muted)}
+.reading:has(.reading-toc) .prose{max-width:calc(100% - 170px)}
+.pager{justify-content:space-between}
+#year-index a.active{color:var(--accent)}
+@media(max-width:700px){
+ .timeline-layout{grid-template-columns:85px minmax(0,1fr);gap:9px}
+ #current-date{font-size:11px}.month-links button{font-size:11px}
+ .reading-toc{position:static;width:auto;margin-top:22px}
+ .reading:has(.reading-toc) .prose{max-width:100%}
+}
+
+/* Reveal the timeline scrollbar during scrolling or keyboard focus. */
+#timeline{scrollbar-width:none}
+#timeline::-webkit-scrollbar{width:0;height:0}
+#timeline-wrap-indicator{display:none}
+.timeline-layout{position:relative}
+.timeline-scroll-indicator{position:absolute;right:2px;top:0;width:4px;border-radius:6px;background:var(--secondary);opacity:0;pointer-events:none;transition:opacity .25s}
+.timeline-layout.is-scrolling .timeline-scroll-indicator,.timeline-layout:focus-within .timeline-scroll-indicator{opacity:.8}
+
+.archive-card{padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.archive-card .article{border-bottom:0;margin:0}
+.archive-excerpt{color:var(--muted);font-size:14px;line-height:1.65;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#canvas .article.archive-card{display:flex;flex-wrap:wrap;gap:7px}
+#canvas .archive-card .archive-excerpt{flex-basis:100%}
+
+/* Whole-card article navigation */
+.article-card-link{color:var(--ink);text-decoration:none;cursor:pointer}
+.article-card-link .card-title{font-weight:650}
+.article.article-card-link{display:flex;align-items:baseline;gap:14px}
+.article.article-card-link .card-title{flex:1}
+.archive-card.article-card-link{display:block;margin:9px 0;padding:15px 17px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+.card-meta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card-meta .card-title{flex:1;min-width:140px;font-size:18px}
+.article-card-link:hover,.article-card-link:focus-visible{background:color-mix(in srgb,var(--card) 80%,var(--accent));outline:1px solid var(--accent);outline-offset:2px}
+.article-card-link:focus-visible{outline-width:2px}
+.archive-card .archive-excerpt{margin:8px 0 0}
+#canvas .article.archive-card{display:block}
+@media(max-width:700px){.article.article-card-link{flex-wrap:wrap;gap:6px}.article.article-card-link .card-title{flex-basis:100%}}
+
+/* Blog archive */
+.blog-archive{max-width:880px;margin:0 auto;padding-top:36px}
+.blog-archive>.nav-link{margin-bottom:28px}
+.archive-header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.archive-header .section-kicker{color:var(--secondary);text-transform:uppercase;letter-spacing:.18em}
+.archive-header h1{font-size:clamp(42px,6vw,66px);line-height:1.08;margin:5px 0 0;letter-spacing:-.055em}
+.blog-archive #archive-filters{margin:18px 0 28px;gap:8px}
+.blog-archive #archive-filters button{padding:5px 13px;font-size:13px}
+.blog-archive .archive-layout{grid-template-columns:minmax(0,1fr) 74px;gap:32px}
+.blog-archive .year-group{border:0;padding:0 0 24px;margin:0}
+.blog-archive .year-group>h2{font-size:22px;color:var(--secondary);letter-spacing:.02em;margin:0 0 12px}
+.blog-archive .archive-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:19px 22px;margin:0 0 12px;color:var(--ink);text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+.blog-archive .archive-card:hover,.blog-archive .archive-card:focus-visible{background:#443047;border-color:var(--secondary);outline:none;transform:translateY(-2px)}
+.blog-archive .archive-meta{display:flex;align-items:center;gap:10px}
+.blog-archive .archive-meta .tag{font-size:11px;padding:2px 9px;line-height:1.6}
+.blog-archive .archive-meta .date{font-size:12px;color:var(--muted)}
+.blog-archive .card-title{font-size:clamp(21px,2.5vw,27px);line-height:1.35;letter-spacing:-.025em;margin:10px 0 6px;font-weight:600}
+.blog-archive .archive-excerpt{font-size:15px;line-height:1.75;margin:0;color:var(--muted);-webkit-line-clamp:2}
+.blog-archive .read-link{display:block;margin-top:10px;font-size:12px;color:var(--secondary);opacity:.85}
+.blog-archive #year-index{top:32px;gap:12px;border-left:1px solid var(--line);padding-left:12px}
+.blog-archive #year-index a{font-size:13px}
+@media(max-width:700px){
+ .blog-archive{padding-top:20px}
+ .blog-archive .archive-layout{display:block}
+ .blog-archive #year-index{display:none}
+ .blog-archive .archive-card{padding:15px 16px}
+ .blog-archive>.nav-link{margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.blog-archive .archive-card{transition:none;transform:none}}
+
+/* Archive aligned with the homepage: unboxed entries */
+.blog-archive .archive-card,
+.blog-archive .archive-card:hover,
+.blog-archive .archive-card:focus-visible{
+ background:transparent;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;transform:none;margin:0;padding:17px 0;
+}
+.blog-archive .archive-card:hover .card-title,
+.blog-archive .archive-card:focus-visible .card-title{color:var(--accent)}
+.blog-archive .archive-card:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.blog-archive .read-link{display:none}
+.blog-archive .card-title{margin:7px 0 5px}
+.blog-archive .archive-header{border-bottom:0;padding-bottom:0}
+.blog-archive #archive-filters{margin:16px 0 24px}
+.blog-archive .year-group{padding-bottom:23px}
+@media(max-width:700px){.blog-archive .archive-card,.blog-archive .archive-card:hover,.blog-archive .archive-card:focus-visible{padding:14px 0}}
+
+/* Shared blog preview typography */
+.blog-preview-list .archive-card{
+ display:block;background:transparent;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;padding:17px 0;margin:0;color:var(--ink);text-decoration:none
+}
+.blog-preview-list .archive-meta{display:flex;align-items:center;gap:10px}
+.blog-preview-list .archive-meta .tag{font-size:11px;padding:2px 9px;line-height:1.6}
+.blog-preview-list .archive-meta .date{font-size:12px;color:var(--muted)}
+.blog-preview-list .card-title{font-size:clamp(21px,2.5vw,27px);line-height:1.35;letter-spacing:-.025em;margin:7px 0 5px;font-weight:600}
+.blog-preview-list .archive-excerpt{font-size:15px;line-height:1.75;margin:0;color:var(--muted);-webkit-line-clamp:2}
+.blog-preview-list .archive-card:hover .card-title,.blog-preview-list .archive-card:focus-visible .card-title{color:var(--accent)}
+.blog-preview-list .archive-card:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+@media(max-width:700px){.blog-preview-list .archive-card{padding:14px 0}}
+
+/* Quiet labels and article hover */
+.map svg [data-domain]:focus{outline:none}
+.map svg [data-domain]:focus-visible{fill:var(--accent);text-decoration:underline}
+.article-card-link:hover,.article-card-link:focus{outline:none;outline-offset:0}
+.article-card-link:focus-visible .card-title{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+.garden-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:42px;padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.garden-footer span:first-child{color:var(--secondary);font-weight:600}
+
+.garden-footer{justify-content:center;text-align:center}
+
+/* The contact divider belongs to the contact section only. */
+.garden-footer{border-top:0}
