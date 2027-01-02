@@ -134,3 +134,95 @@
 
 /* The contact divider belongs to the contact section only. */
 .garden-footer{border-top:0}
+
+.prose :not(pre) > code,.rich-body :not(pre) > code{
+ font-family:Consolas,"Courier New",monospace;font-size:.9em;
+ color:var(--ink);background:var(--card);border-radius:4px;padding:.12em .35em;
+}
+.backlog{padding:28px 0 40px;max-width:100%;font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+.backlog-heading{margin-bottom:34px}
+.backlog-kicker{display:flex;align-items:center;gap:16px;color:var(--accent);font-size:17px;font-weight:600}
+.backlog h1{font-size:clamp(42px,6vw,70px);line-height:1.15;font-weight:600;margin:8px 0 10px}
+.backlog-categories,.backlog-states{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.backlog-categories{gap:clamp(8px,2.5vw,32px);border-bottom:1px solid var(--line)}
+.backlog-categories button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 5px;color:var(--ink);font-size:15px;background:transparent}
+.backlog-categories button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.backlog-filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 28px}
+.backlog-states button{border:1px solid var(--line);color:var(--ink);background:transparent;padding:5px 13px;font-size:14px}
+.backlog-states button[aria-pressed=true]{background:var(--card);border-color:var(--card)}
+.backlog-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:24px;padding:5px 12px;color:var(--muted)}
+.backlog-search input{font:inherit;color:var(--ink);background:transparent;border:0;min-width:0;width:120px}
+.backlog-columns,.backlog-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(65px,1fr) minmax(95px,.85fr) 64px;gap:10px;align-items:center}
+.backlog-columns{color:var(--accent);font-size:12px;letter-spacing:.15em;font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.backlog-row{padding:12px 0;border-bottom:1px solid var(--line);background:transparent}
+.backlog-row strong{font-size:clamp(16px,2vw,21px);font-weight:600;overflow-wrap:anywhere}
+.backlog-row small{display:block;color:var(--muted);font-size:12px}
+.backlog-status{justify-self:start;display:inline-flex;align-items:center;white-space:nowrap;font:inherit;font-size:12px;line-height:1.5;padding:4px 10px;border:1px solid var(--status-border);border-radius:20px;color:var(--status-text);background:var(--status-bg)}
+.backlog [data-status="Want to"]{--status-text:#E5B987;--status-bg:#3B2C2A;--status-border:#80604A}
+.backlog [data-status="In Progress"]{--status-text:#A9C5ED;--status-bg:#263449;--status-border:#4D6688}
+.backlog [data-status="Completed"]{--status-text:#B9CBAA;--status-bg:#2D352D;--status-border:#586B50}
+.backlog [data-status="On Hold"]{--status-text:#E2A6AE;--status-bg:#402B33;--status-border:#82515D}
+.backlog-status-picker{position:relative;justify-self:start}
+.backlog-status-picker > button.backlog-status{cursor:pointer;padding:5px 24px 5px 10px;position:relative}
+.backlog-status-picker > button:after{content:"";position:absolute;right:9px;top:45%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.backlog-status-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:135px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.backlog-status-menu button{display:block;width:100%;text-align:left;border:0;border-radius:9px;padding:6px 10px;margin:2px 0;color:var(--status-text);background:var(--status-bg);font-size:13px}
+.backlog-status-menu button{margin:0}
+.backlog-status-menu{padding:6px;overflow:hidden;min-width:190px;border:1px solid var(--line)}
+.backlog-status-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:6px 8px;border-radius:9px;background:transparent}
+.backlog-status-menu button:hover,.backlog-status-menu button:focus-visible{background:#3B2938;outline:none}
+.backlog-check{color:var(--accent);display:inline-flex;align-items:center}
+.backlog-check svg{width:19px;height:19px}
+.backlog-status-menu button:hover{outline:none;border:0;box-shadow:none}
+.backlog-status-menu button:focus-visible{outline:1px solid var(--status-border);outline-offset:0}
+.backlog-status-picker > button:focus-visible{outline:2px solid var(--status-border);outline-offset:3px}
+.backlog-actions{display:flex;gap:5px;justify-content:flex-end}
+.backlog-actions button{border:0;padding:4px;color:var(--accent);background:transparent}
+.backlog-actions svg{width:17px;height:17px;display:block}
+.backlog-pagination,.backlog-pagination [data-pages]{display:flex;align-items:center;gap:7px}
+.backlog-pagination{justify-content:space-between;margin-top:20px;color:var(--muted)}
+.backlog-pagination button{border:0;border-radius:5px;padding:4px 9px;color:var(--ink)}
+.backlog-pagination button.active{background:var(--card)}
+@media(max-width:600px){.backlog-columns,.backlog-row{grid-template-columns:minmax(0,1.6fr) minmax(45px,.7fr) minmax(75px,1fr) 42px;gap:4px}.backlog-status{font-size:10px;padding:3px 5px}.backlog-actions{gap:0}.backlog-actions button{padding:2px}.backlog-actions svg{width:15px;height:15px}}
+
+/* Backlog reading scale */
+.backlog-kicker{font-size:20px}
+.backlog-categories button{font-size:18px;padding:10px 7px}
+.backlog-states button{font-size:16px;padding:6px 15px}
+.backlog-search{font-size:16px;padding:7px 14px}
+.backlog-columns{font-size:14px}
+.backlog-row{padding:15px 0}
+.backlog-row strong{font-size:clamp(19px,2.25vw,25px)}
+.backlog-row > span:not(.backlog-status),.backlog-status{font-size:15px}
+.backlog-row small{font-size:14px}
+.backlog-status{padding:5px 12px}
+.backlog-status-picker > button.backlog-status{padding:6px 26px 6px 12px}
+.backlog-status-menu button{font-size:15px;padding:6px 8px}
+.backlog-actions svg{width:20px;height:20px}
+.backlog-pagination{font-size:16px}
+.backlog-columns,.backlog-row{grid-template-columns:minmax(0,2fr) minmax(75px,1fr) minmax(115px,.85fr) 70px}
+@media(max-width:600px){
+ .backlog-categories button,.backlog-states button{font-size:14px}
+ .backlog-columns,.backlog-row{grid-template-columns:minmax(0,1.6fr) minmax(45px,.7fr) minmax(82px,1fr) 38px}
+ .backlog-row > span:not(.backlog-status),.backlog-status,.backlog-columns{font-size:12px}
+ .backlog-status{padding:3px 6px}.backlog-actions svg{width:15px;height:15px}
+}
+
+.backlog h1{font-size:clamp(36px,4.5vw,54px)}
+.backlog-columns{font-size:16px;letter-spacing:.1em}
+.backlog-row strong,.backlog-row > span,.backlog-row .backlog-status{font-size:18px}
+.backlog-row strong{font-weight:600}
+.backlog-row .backlog-status{line-height:1.5}
+@media(max-width:600px){
+ .backlog h1{font-size:36px}
+ .backlog-columns{font-size:12px}
+ .backlog-row strong,.backlog-row > span,.backlog-row .backlog-status{font-size:14px}
+}
+
+.backlog-row{--row-type:16px;font-size:var(--row-type);font-family:inherit;line-height:1.5}
+.backlog-row strong,.backlog-row > span,.backlog-row .backlog-status,.backlog-status-menu button{
+ font-family:inherit;font-size:var(--row-type);line-height:1.5;
+}
+.backlog-row strong{font-weight:600}
+.backlog-row .backlog-status,.backlog-status-menu button{font-weight:400}
+@media(max-width:600px){.backlog-row{--row-type:14px}}
